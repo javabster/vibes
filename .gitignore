@@ -40,3 +40,6 @@ yarn-error.*
 # generated native folders
 /ios
 /android
+
+# agent/design plan docs (kept local, not committed)
+docs/plans/

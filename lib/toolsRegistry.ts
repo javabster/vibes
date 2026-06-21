@@ -8,6 +8,13 @@ export const toolsRegistry: ToolDefinition[] = [
     icon: '⏱️',
     route: '/tools/interval-timer',
   },
+  {
+    id: 'newsletter-podcast',
+    name: 'Newsletter Podcast',
+    description: 'Turn your tech newsletters into a podcast you can listen to',
+    icon: '🎙️',
+    route: '/tools/newsletter-podcast',
+  },
   // Add new tools here. Example:
   // {
   //   id: 'my-new-tool',
