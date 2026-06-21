@@ -1,0 +1,36 @@
+{
+  "name": "vibes",
+  "version": "1.0.0",
+  "description": "Personal open-source toolkit for iPhone — extensible collection of utilities starting with interval timer",
+  "main": "expo-router/entry",
+  "author": "Abby Mitchell",
+  "license": "MIT",
+  "dependencies": {
+    "@expo/metro-runtime": "~6.1.2",
+    "@react-native-async-storage/async-storage": "2.1.0",
+    "expo": "~54.0.0",
+    "expo-av": "~15.0.2",
+    "expo-constants": "~17.0.3",
+    "expo-haptics": "~14.0.0",
+    "expo-linking": "~7.0.3",
+    "expo-router": "~5.0.7",
+    "expo-status-bar": "~2.0.0",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "react-native": "0.81.4",
+    "react-native-safe-area-context": "5.4.0",
+    "react-native-screens": "~4.11.1",
+    "react-native-web": "^0.21.0"
+  },
+  "devDependencies": {
+    "@types/react": "~19.0.10",
+    "typescript": "~5.9.2"
+  },
+  "scripts": {
+    "start": "expo start",
+    "android": "expo start --android",
+    "ios": "expo start --ios",
+    "web": "expo start --web"
+  },
+  "private": true
+}
