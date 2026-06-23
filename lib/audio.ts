@@ -1,4 +1,4 @@
-import { Audio } from 'expo-av';
+import { Audio, InterruptionModeAndroid, InterruptionModeIOS } from 'expo-av';
 import * as Haptics from 'expo-haptics';
 
 let sound: any = null;
@@ -9,13 +9,14 @@ export async function initAudio() {
       playsInSilentModeIOS: true,
       staysActiveInBackground: false,
       shouldDuckAndroid: true,
+      interruptionModeIOS: InterruptionModeIOS.DuckOthers,
+      interruptionModeAndroid: InterruptionModeAndroid.DuckOthers,
     });
-    // Load beep sound from assets. We'll generate a simple beep file later,
-    // for now use a remote fallback or expect local file.
     const { sound: s } = await Audio.Sound.createAsync(
       require('../assets/sounds/beep.mp3'),
-      { shouldPlay: false }
+      { shouldPlay: false, volume: 1.0 }
     );
+    await s.setVolumeAsync(1.0);
     sound = s;
   } catch (e) {
     console.warn('Audio init failed, will use haptics fallback', e);

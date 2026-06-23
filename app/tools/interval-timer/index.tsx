@@ -127,6 +127,24 @@ export default function IntervalTimerHome() {
     ? selectedWorkout.exercises[timer.currentExerciseIndex]
     : null;
 
+  let nextLabel: string | null = null;
+  if (selectedWorkout && (timer.phase === 'exercise' || timer.phase === 'rest')) {
+    const w = selectedWorkout;
+    if (timer.phase === 'exercise') {
+      const isLastExercise = timer.currentExerciseIndex >= w.exercises.length - 1;
+      const isLastRound = timer.currentRound >= w.rounds;
+      if (isLastExercise && isLastRound) {
+        nextLabel = 'Finish';
+      } else {
+        nextLabel = 'Rest';
+      }
+    } else {
+      let nextIdx = timer.currentExerciseIndex + 1;
+      if (nextIdx >= w.exercises.length) nextIdx = 0;
+      nextLabel = w.exercises[nextIdx]?.name ?? null;
+    }
+  }
+
   return (
     <ScrollView style={styles.container} contentContainerStyle={{ padding: 16 }}>
       <View style={styles.headerRow}>
@@ -173,6 +191,7 @@ export default function IntervalTimerHome() {
             <Text style={styles.exerciseName}>{timer.phase === 'exercise' ? currentExercise.name : 'Rest'}</Text>
             <Text style={styles.timerBig}>{timer.secondsRemaining}</Text>
             <Text style={styles.timerSub}>Round {timer.currentRound} / {selectedWorkout?.rounds} • Exercise {timer.currentExerciseIndex + 1} / {selectedWorkout?.exercises.length}</Text>
+            {nextLabel && <Text style={styles.nextUp}>Next: {nextLabel}</Text>}
             <View style={{ flexDirection: 'row', gap: 12, marginTop: 16 }}>
               <Pressable style={styles.secondaryBtn} onPress={pauseResume}>
                 <Text style={styles.secondaryText}>{timer.isRunning ? 'PAUSE' : 'RESUME'}</Text>
@@ -228,6 +247,7 @@ function makeStyles(isDark: boolean) {
     exerciseName: { fontSize: 26, fontWeight: '800', color: isDark ? '#fff' : '#111', marginTop: 4, textAlign: 'center' },
     timerBig: { fontSize: 84, fontWeight: '200', color: isDark ? '#fff' : '#111', marginVertical: 8 },
     timerSub: { color: isDark ? '#aaa' : '#666', textAlign: 'center' },
+    nextUp: { color: isDark ? '#8e8e93' : '#888', textAlign: 'center', fontSize: 13, marginTop: 6, fontStyle: 'italic' },
     startBtn: { backgroundColor: '#30d158', paddingHorizontal: 48, paddingVertical: 16, borderRadius: 30, marginTop: 16 },
     startText: { color: '#fff', fontSize: 20, fontWeight: '800', letterSpacing: 1 },
     secondaryBtn: { backgroundColor: isDark ? '#333' : '#e5e5e5', paddingHorizontal: 24, paddingVertical: 12, borderRadius: 20 },
