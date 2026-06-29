@@ -67,3 +67,23 @@ export type ToolDefinition = {
   icon: string; // emoji or icon name for simplicity
   route: string;
 };
+
+// --- Code Editor tool ---
+
+export type CodeLanguage =
+  | 'python'
+  | 'toml'
+  | 'json'
+  | 'yaml'
+  | 'javascript'
+  | 'typescript'
+  | 'markdown';
+
+export type Snippet = {
+  id: string;
+  name: string;
+  language: CodeLanguage;
+  content: string;
+  createdAt: string;
+  updatedAt: string;
+};

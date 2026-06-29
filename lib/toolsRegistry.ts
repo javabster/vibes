@@ -15,6 +15,13 @@ export const toolsRegistry: ToolDefinition[] = [
     icon: '🎙️',
     route: '/tools/newsletter-podcast',
   },
+  {
+    id: 'code-editor',
+    name: 'Code Editor',
+    description: 'Simple Python editor with syntax highlighting, for on-device coding demos',
+    icon: '💻',
+    route: '/tools/code-editor',
+  },
   // Add new tools here. Example:
   // {
   //   id: 'my-new-tool',

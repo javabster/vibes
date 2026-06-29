@@ -10,6 +10,8 @@ export default function ToolsLayout() {
       <Stack.Screen name="newsletter-podcast/generate" options={{ title: 'New Episode', presentation: 'modal' }} />
       <Stack.Screen name="newsletter-podcast/feeds" options={{ title: 'Feeds' }} />
       <Stack.Screen name="newsletter-podcast/settings" options={{ title: 'Settings' }} />
+      <Stack.Screen name="code-editor/index" options={{ title: 'Code Editor' }} />
+      <Stack.Screen name="code-editor/editor" options={{ title: 'Editor' }} />
     </Stack>
   );
 }
